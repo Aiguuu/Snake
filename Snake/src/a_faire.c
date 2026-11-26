@@ -31,3 +31,4 @@ void a_faire_effacer(void)
     etape_signalee = 0;
     fonction_signalee = "";
 }
+//coucou
