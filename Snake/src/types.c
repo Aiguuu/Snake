@@ -62,11 +62,11 @@ const char *direction_nom(Direction d)
 
 int direction_depuis_nom(const char *nom, Direction *d)
 {
-    switch (nom[0]) {
-    case 'HAUT':   *d = HAUT;   break;
-    case 'BAS':    *d = BAS;    break;
-    case 'GAUCHE': *d = GAUCHE; break;  
-    case 'DROITE': *d = DROITE; break;
-    }
+    if (strcmp(nom, "HAUT") == 0)      *d = HAUT;
+    else if (strcmp(nom, "BAS") == 0)  *d = BAS;
+    else if (strcmp(nom, "GAUCHE") == 0) *d = GAUCHE;
+    else if (strcmp(nom, "DROITE") == 0) *d = DROITE;
+    else return 1; // Erreur : nom inconnu
+    
     return 0;
 }
