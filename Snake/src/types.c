@@ -62,10 +62,11 @@ const char *direction_nom(Direction d)
 
 int direction_depuis_nom(const char *nom, Direction *d)
 {
-    // TODO Étape 1 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    // Indice : On ne compare pas deux chaînes avec == : voir strcmp.
-    (void)nom;
-    (void)d;
-    A_FAIRE(1);
+    switch (nom[0]) {
+    case 'HAUT':   *d = HAUT;   break;
+    case 'BAS':    *d = BAS;    break;
+    case 'GAUCHE': *d = GAUCHE; break;  
+    case 'DROITE': *d = DROITE; break;
+    }
     return 0;
 }
