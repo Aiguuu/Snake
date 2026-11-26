@@ -23,18 +23,27 @@ Position position_voisine(Position p, Direction d)
 
 int positions_egales(Position a, Position b)
 {
-    // TODO Étape 1 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    (void)a;
-    (void)b;
-    A_FAIRE(1);
-    return 0;
+    // Vérifie si les deux positions sont identiques (même x et même y).
+    // Si les deux positions sont identiques, renvoie 1.
+    // a == b ne fonctionne pas car ce sont des structures.
+    if (a.x == b.x && a.y == b.y) {
+        return 1;
+    } else return 0;
 }
 
 Direction direction_opposee(Direction d)
 {
-    // TODO Étape 1 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    (void)d;
-    A_FAIRE(1);
+    // Renvoie la direction opposée à celle donnée.
+    // Utile pour empêcher le serpent de se retourner sur lui-même.
+    if (d == HAUT) {
+        return BAS;
+    } else if (d == BAS) {
+        return HAUT;
+    } else if (d == GAUCHE) {
+        return DROITE;
+    } else if (d == DROITE) {
+        return GAUCHE;
+    }
     return d;
 }
 
