@@ -8,11 +8,16 @@
 
 Position position_voisine(Position p, Direction d)
 {
-    // TODO Étape 1 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    // Indice : Une copie de p, dont on modifie x ou y selon d (switch).
-    (void)p;
-    (void)d;
-    A_FAIRE(1);
+    // Rédéfinit p à la position suivante en fonction de la direction donnée.
+    if (d == HAUT) {
+        p.y--;
+    } else if (d == BAS) {
+        p.y++;
+    } else if (d == GAUCHE) {
+        p.x--;
+    } else if (d == DROITE) {
+        p.x++;
+    }
     return p;
 }
 
