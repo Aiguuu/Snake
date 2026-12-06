@@ -20,19 +20,24 @@ Carte *carte_creer(int largeur, int hauteur)
 
 void carte_liberer(Carte *carte)
 {
-    // TODO Étape 1 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    (void)carte;
-    A_FAIRE(1);
+    free(carte->cases) ;
+    free(carte);
+    return 0;
 }
 
 int carte_contient(const Carte *carte, Position p)
 {
-    // TODO Étape 1 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    (void)carte;
-    (void)p;
-    A_FAIRE(1);
-    return 0;
+    if (p.x >= 0 && p.x < carte->largeur
+        && p.y >= 0 && p.y < carte->hauteur)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
 }
+
 
 Case carte_case(const Carte *carte, Position p)
 {
