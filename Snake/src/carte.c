@@ -10,12 +10,36 @@
 
 Carte *carte_creer(int largeur, int hauteur)
 {
-    // TODO Étape 1 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    // Indice : Deux malloc : la structure, puis le tableau de cases.
-    //          Si le second échoue, il faut libérer le premier.
-    largeur;
-    hauteur;
-    return NULL;
+    // 1. Dimensions invalides : rien à créer, rien à libérer
+    if (largeur <= 0 || hauteur <= 0) {
+        return NULL;
+    }
+
+    // 2. Premier malloc : la structure elle-même
+    Carte *carte = malloc(sizeof(Carte));
+    if (carte == NULL) {
+        return NULL;   // rien d'autre n'a été alloué, on rend NULL
+    }
+
+    // 3. Second malloc : le tableau de cases
+    carte->cases = malloc(largeur * hauteur * sizeof(Case)); // on alloue un espace de la taille du tableau de cases.
+    if (carte->cases == NULL) {
+        free(carte);   // le premier malloc a réussi : il faut le rendre !
+        return NULL;
+    }
+
+    // 4. Remplir les champs
+    carte->largeur = largeur;
+    carte->hauteur = hauteur;
+    carte->depart.x = 0;
+    carte->depart.y = 0;
+
+    // 5. Toutes les cases vides
+    for (int i = 0; i < largeur * hauteur; i++) {
+        carte->cases[i] = CASE_VIDE;
+    }
+
+    return carte;      // on rend l'adresse de la carte créée
 }
 
 void carte_liberer(Carte *carte)
