@@ -49,6 +49,10 @@ void carte_liberer(Carte *carte)
     return 0;
 }
 
+//SI la coordonnée x de la position est supérieure ou égale à zéro ET inférieure
+// à la largeur de la carte ET que la coordonnée y est supérieure ou égale à zéro 
+//ET inférieure à la hauteur de la carte, ALORS je renvoie 1. SINON, je renvoie 0.
+
 int carte_contient(const Carte *carte, Position p)
 {
     if (p.x >= 0 && p.x < carte->largeur
