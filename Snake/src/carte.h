@@ -18,6 +18,7 @@ typedef enum {
     CASE_MUR
 } Case;
 
+//on enregistre un pointeur vers l'adresse d'un objet de type case
 typedef struct {
     int largeur;
     int hauteur;
