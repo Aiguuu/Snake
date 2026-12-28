@@ -10,14 +10,19 @@
 
 Carte *carte_creer(int largeur, int hauteur)
 {
-    // 1. Dimensions invalides : rien à créer, rien à libérer
+    // Sert à créer une carte de dimensions largeur x hauteur, avec toutes les cases vides 
+    // et la case de départ en (0, 0).
+    // Renvoie NULL si une dimension est <= 0 ou si un malloc échoue,
+    // et dans ce cas RIEN ne reste alloué.
+
+    // 1. Dimensions invalides : rien à créer, donc rien à libérer
     if (largeur <= 0 || hauteur <= 0) {
         return NULL;
     }
 
     // 2. Premier malloc : la structure elle-même
     Carte *carte = malloc(sizeof(Carte));
-    if (carte == NULL) {
+    if (carte == NULL) { // si malloc échoue, renvoie NULL
         return NULL;   // rien d'autre n'a été alloué, on rend NULL
     }
 
@@ -44,15 +49,20 @@ Carte *carte_creer(int largeur, int hauteur)
 
 void carte_liberer(Carte *carte)
 {
-    free(carte->cases) ;
-    free(carte);
-    return 0;
+    if (carte == NULL) {        // ne libère rien si adresse nulle
+        return;                 // comme free(NULL) : ne rien faire
+    }
+    free(carte->cases);         // d'abord le tableau...
+    free(carte);                // ...puis la structure
 }
 
-int carte_contient(const Carte *carte, Position p)
-{
-    if (p.x >= 0 && p.x < carte->largeur
-        && p.y >= 0 && p.y < carte->hauteur)
+int carte_contient(const Carte *carte, Position p) {
+
+    // vaut 1 si p est dans la grille, 0 sinon. 
+    // Pratique : les autres fonctions n'ont plus qu'à l'appeler pour traiter les bords.
+
+    if (p.x >= 0 && p.x < carte->largeur // on vérifie si la position en x est entre 0 et la largeur max
+        && p.y >= 0 && p.y < carte->hauteur) // idem pour y
     {
         return 1;
     }
@@ -65,20 +75,27 @@ int carte_contient(const Carte *carte, Position p)
 
 Case carte_case(const Carte *carte, Position p)
 {
-    // TODO Étape 1 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    (void)carte;
-    (void)p;
-    A_FAIRE(1);
-    return CASE_MUR;
+    // donner l'état de la case à la position (vide ou mur)
+    // en fonction de l'adresse d'une carte, pas une copie!
+    // et d'une position p, en copie car 8 octets seulement.
+
+    if (carte_contient(carte, p) == 1)
+    {
+        return carte->cases[p.y * carte->largeur + p.x];
+    }
+    else
+    {
+        return CASE_MUR;
+    }   
 }
 
 void carte_modifier(Carte *carte, Position p, Case valeur)
 {
-    // TODO Étape 1 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    (void)carte;
-    (void)p;
-    (void)valeur;
-    A_FAIRE(1);
+    // modifier la case à la position p, si elle est dans la grille
+    if (carte_contient(carte, p)) // == 1 implicite
+    {
+        carte->cases[p.y * carte->largeur + p.x] = valeur;
+    }
 }
 
 Carte *carte_charger(const char *chemin)
