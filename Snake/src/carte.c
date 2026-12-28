@@ -98,14 +98,81 @@ void carte_modifier(Carte *carte, Position p, Case valeur)
     }
 }
 
+// Étape 2 — lit une carte dans un fichier texte et la renvoie, ou NULL
+// si le fichier est absent ou mal formé (format exact : voir le sujet).
+// Méthode : un drapeau ok et UNE SEULE sortie, où l'on ferme toujours le
+// fichier et libère la carte déjà créée. Aucune fuite possible.
 Carte *carte_charger(const char *chemin)
 {
-    // TODO Étape 2 : à écrire (voir le sujet) ; effacez alors les lignes (void) et A_FAIRE.
-    // Indice : Lire l'en-tête avec fgets puis sscanf ; créer la carte avec
-    //          carte_creer ; puis une ligne de fichier par ligne de grille.
-    //          Chaque « return NULL » doit d'abord fermer le fichier et
-    //          libérer la carte déjà créée.
-    (void)chemin;
-    A_FAIRE(2);
-    return NULL;
+    FILE *f = fopen(chemin, "r");
+    if (f == NULL) {
+        return NULL;            // fichier absent : rien d'ouvert, rien à libérer
+    }
+
+    Carte *carte = NULL;        // NULL tant que les dimensions ne sont pas sûres
+    int ok = 1;                 // drapeau : 0 dès qu'on détecte une erreur
+    char ligne[128];
+    int largeur = 0, hauteur = 0;
+
+    // --- 1. En-tête : « largeur hauteur » sur la première ligne ---
+    if (fgets(ligne, sizeof ligne, f) == NULL
+        || sscanf(ligne, "%d %d", &largeur, &hauteur) != 2) {
+        ok = 0;                 // fichier vide, ou « cinq cinq » : pas 2 entiers
+    }
+    if (ok && (largeur < CARTE_LARGEUR_MIN || largeur > CARTE_LARGEUR_MAX
+               || hauteur < CARTE_HAUTEUR_MIN || hauteur > CARTE_HAUTEUR_MAX)) {
+        ok = 0;                 // dimensions hors bornes (5..60 x 5..40)
+    }
+
+    // --- 2. Créer la carte, mais SEULEMENT quand les dimensions sont sûres ---
+    if (ok) {
+        carte = carte_creer(largeur, hauteur);
+        if (carte == NULL) {
+            ok = 0;             // échec malloc : carte_liberer(NULL) ne fera rien
+        }
+    }
+
+    // --- 3. La grille : hauteur lignes d'exactement largeur caractères ---
+    int departs = 0;            // compte les '@' : il en faut exactement un
+    for (int y = 0; ok && y < hauteur; y++) {
+        if (fgets(ligne, sizeof ligne, f) == NULL) {
+            ok = 0;             // ligne manquante : fin de fichier trop tôt
+        }
+        if (ok) {
+            // Piège classique du sujet : Windows finit les lignes par \r\n.
+            // On coupe au premier \r ou \n : le '\n' posé par fgets ET le
+            // '\r' invisible partent d'un coup. strlen mesure alors la ligne
+            // réelle, sur Windows comme sur Linux.
+            ligne[strcspn(ligne, "\r\n")] = '\0';
+            if ((int)strlen(ligne) != largeur) {
+                ok = 0;         // ligne trop courte ou trop longue
+            }
+        }
+        for (int x = 0; ok && x < largeur; x++) {
+            Position p = {x, y};
+            if (ligne[x] == '#') {
+                carte_modifier(carte, p, CASE_MUR);
+            } else if (ligne[x] == '.') {
+                /* case vide : carte_creer l'a déjà mise, rien à faire */
+            } else if (ligne[x] == '@') {
+                departs++;
+                carte->depart = p;  // case vide où commence la tête du serpent
+            } else {
+                ok = 0;         // caractère inconnu (pas #, . ou @)
+            }
+        }
+    }
+    // Les lignes en trop APRÈS la grille sont ignorées : on ne lit plus.
+
+    if (ok && departs != 1) {
+        ok = 0;                 // zéro ou deux '@' : le départ doit être unique
+    }
+
+    // --- 4. Sortie unique : fermer le fichier quoi qu'il arrive ---
+    fclose(f);
+    if (!ok) {
+        carte_liberer(carte);   // accepte NULL : libère seulement si créée
+        return NULL;
+    }
+    return carte;
 }
