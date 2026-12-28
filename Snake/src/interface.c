@@ -36,7 +36,11 @@ static const InfoCarte CARTES[] = {
     {"Les couloirs",  "cartes/couloirs.txt"},
     {"Le labyrinthe", "cartes/labyrinthe.txt"},
     {"Le cagibi",     "cartes/cagibi.txt"},
+    {"La courette",   "cartes/courette.txt"},
+    {"La collab' INSA",   "cartes/insa.txt"},
+    {"La spirale",    "cartes/spirale.txt"},
 };
+
 #define NB_CARTES ((int)(sizeof CARTES / sizeof CARTES[0]))
 
 typedef enum { ECRAN_MENU, ECRAN_JEU, ECRAN_PAUSE, ECRAN_FIN, ECRAN_SCORES } Ecran;
@@ -339,7 +343,7 @@ static void dessiner_menu(const App *app)
     DrawText("Projet de langage C - INSA Strasbourg", 64, 115, 20, TEXTE_PALE);
 
     for (int i = 0; i < NB_CARTES; i++) {
-        int y = 190 + 56 * i;
+        int y = 170 + 48 * i;   // au lieu de 190 + 56 * i
         if (i == app->choix) {
             DrawRectangleRounded((Rectangle){50, (float)y - 10, 360, 46}, 0.3f, 6,
                                  (Color){50, 58, 72, 255});
