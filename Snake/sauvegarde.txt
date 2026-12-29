@@ -1,0 +1,11 @@
+SERPENT
+carte cartes/courette.txt
+score 0
+pommes 0
+graine 611533452
+direction DROITE
+pomme 4 5
+longueur 3
+7 2
+6 2
+5 2

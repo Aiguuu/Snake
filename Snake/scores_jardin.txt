@@ -1,2 +1,10 @@
+Theo;120
+Theo;110
+Theo;70
 Theo;50
 Theo;40
+Malo;40
+Malo;30
+Malo;30
+Theo;30
+Malo;20
